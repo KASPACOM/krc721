@@ -1,4 +1,5 @@
 [workspace]
+exclude = ["vendor/rusty-kaspa"]
 resolver = "2"
 members = [
     "client",
@@ -51,25 +52,25 @@ krc721-rs = { path = "client" }
 krc721-wasm = { path = "wasm" }
 krc721d = { path = "krc721d" }
 
-kaspa-addresses = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-bip32 = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-consensus-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-consensus-client = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-consensus-wasm = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-hashes = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-notify = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-rpc-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-txscript = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-txscript-errors = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-utils = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-wallet-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-wallet-keys = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-wasm = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-wasm-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-wrpc-client = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-wrpc-wasm = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspa-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
-kaspad = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.1.0" }
+kaspa-addresses = { path = "vendor/rusty-kaspa/crypto/addresses" }
+kaspa-bip32 = { path = "vendor/rusty-kaspa/wallet/bip32" }
+kaspa-consensus-core = { path = "vendor/rusty-kaspa/consensus/core" }
+kaspa-consensus-client = { path = "vendor/rusty-kaspa/consensus/client" }
+kaspa-consensus-wasm = { path = "vendor/rusty-kaspa/consensus/wasm" }
+kaspa-hashes = { path = "vendor/rusty-kaspa/crypto/hashes" }
+kaspa-notify = { path = "vendor/rusty-kaspa/notify" }
+kaspa-rpc-core = { path = "vendor/rusty-kaspa/rpc/core" }
+kaspa-txscript = { path = "vendor/rusty-kaspa/crypto/txscript" }
+kaspa-txscript-errors = { path = "vendor/rusty-kaspa/crypto/txscript/errors" }
+kaspa-utils = { path = "vendor/rusty-kaspa/utils" }
+kaspa-wallet-core = { path = "vendor/rusty-kaspa/wallet/core" }
+kaspa-wallet-keys = { path = "vendor/rusty-kaspa/wallet/keys" }
+kaspa-wasm = { path = "vendor/rusty-kaspa/wasm" }
+kaspa-wasm-core = { path = "vendor/rusty-kaspa/wasm/core" }
+kaspa-wrpc-client = { path = "vendor/rusty-kaspa/rpc/wrpc/client" }
+kaspa-wrpc-wasm = { path = "vendor/rusty-kaspa/rpc/wrpc/wasm" }
+kaspa-core = { path = "vendor/rusty-kaspa/core" }
+kaspad = { path = "vendor/rusty-kaspa/kaspad" }
 
 workflow-core = "0.18.0"
 workflow-http = "0.18.0"
