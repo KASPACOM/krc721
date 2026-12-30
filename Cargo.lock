@@ -166,13 +166,47 @@ dependencies = [
 
 [[package]]
 name = "ark-bn254"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d69eab57e8d2663efa5c63135b2af4f396d66424f88954c21104125ab6b3e6bc"
+dependencies = [
+ "ark-ec 0.5.0",
+ "ark-ff 0.5.0",
+ "ark-r1cs-std 0.5.0",
+ "ark-std 0.5.0",
+]
+
+[[package]]
+name = "ark-bn254"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6bc66f96ebe2a17a499475b4f94791d379817592ef494171586967ffdc6f95db"
 dependencies = [
- "ark-ec",
- "ark-ff",
- "ark-std",
+ "ark-ec 0.6.0",
+ "ark-ff 0.6.0",
+ "ark-std 0.6.0",
+]
+
+[[package]]
+name = "ark-crypto-primitives"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5fbaeff96386f38fbee45bddc45fac97dcecba26a2b900304d3f1ab9e03728c7"
+dependencies = [
+ "ahash",
+ "ark-crypto-primitives-macros",
+ "ark-ec 0.5.0",
+ "ark-ff 0.5.0",
+ "ark-relations 0.5.1",
+ "ark-serialize 0.5.0",
+ "ark-snark 0.5.1",
+ "ark-std 0.5.0",
+ "blake2",
+ "derivative",
+ "digest",
+ "fnv",
+ "merlin",
+ "sha2",
 ]
 
 [[package]]
@@ -183,13 +217,13 @@ checksum = "31b3409b1846fe459d19c95df039481575ac6d5842ae63858ad75cc31219bfc1"
 dependencies = [
  "ahash",
  "ark-crypto-primitives-macros",
- "ark-ec",
- "ark-ff",
- "ark-r1cs-std",
- "ark-relations",
- "ark-serialize",
- "ark-snark",
- "ark-std",
+ "ark-ec 0.6.0",
+ "ark-ff 0.6.0",
+ "ark-r1cs-std 0.6.0",
+ "ark-relations 0.6.0",
+ "ark-serialize 0.6.0",
+ "ark-snark 0.6.0",
+ "ark-std 0.6.0",
  "blake2",
  "blake3",
  "derivative",
@@ -214,15 +248,36 @@ dependencies = [
 
 [[package]]
 name = "ark-ec"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "43d68f2d516162846c1238e755a7c4d131b892b70cc70c471a8e3ca3ed818fce"
+dependencies = [
+ "ahash",
+ "ark-ff 0.5.0",
+ "ark-poly 0.5.0",
+ "ark-serialize 0.5.0",
+ "ark-std 0.5.0",
+ "educe",
+ "fnv",
+ "hashbrown 0.15.5",
+ "itertools 0.13.0",
+ "num-bigint",
+ "num-integer",
+ "num-traits",
+ "zeroize",
+]
+
+[[package]]
+name = "ark-ec"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8352a2b2aedf6ba2cc38f7520fc51191d518dde96175c729af19f2d059f191c4"
 dependencies = [
  "ahash",
- "ark-ff",
- "ark-poly",
- "ark-serialize",
- "ark-std",
+ "ark-ff 0.6.0",
+ "ark-poly 0.6.0",
+ "ark-serialize 0.6.0",
+ "ark-std 0.6.0",
  "educe",
  "fnv",
  "hashbrown 0.17.1",
@@ -236,14 +291,34 @@ dependencies = [
 
 [[package]]
 name = "ark-ff"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a177aba0ed1e0fbb62aa9f6d0502e9b46dad8c2eab04c14258a1212d2557ea70"
+dependencies = [
+ "ark-ff-asm 0.5.0",
+ "ark-ff-macros 0.5.0",
+ "ark-serialize 0.5.0",
+ "ark-std 0.5.0",
+ "arrayvec",
+ "digest",
+ "educe",
+ "itertools 0.13.0",
+ "num-bigint",
+ "num-traits",
+ "paste",
+ "zeroize",
+]
+
+[[package]]
+name = "ark-ff"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f7a806ac6c8307b929df4645776290a50ee2aac754ad09d8bdf73391309e43af"
 dependencies = [
- "ark-ff-asm",
- "ark-ff-macros",
- "ark-serialize",
- "ark-std",
+ "ark-ff-asm 0.6.0",
+ "ark-ff-macros 0.6.0",
+ "ark-serialize 0.6.0",
+ "ark-std 0.6.0",
  "digest",
  "educe",
  "num-bigint",
@@ -254,10 +329,33 @@ dependencies = [
 
 [[package]]
 name = "ark-ff-asm"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "62945a2f7e6de02a31fe400aa489f0e0f5b2502e69f95f853adb82a96c7a6b60"
+dependencies = [
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
+name = "ark-ff-asm"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1479009684adc073dff49a1025d3a7065b317a9ead25aaaca38cdc70058ba8a2"
 dependencies = [
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
+name = "ark-ff-macros"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "09be120733ee33f7693ceaa202ca41accd5653b779563608f1234f78ae07c4b3"
+dependencies = [
+ "num-bigint",
+ "num-traits",
+ "proc-macro2",
  "quote",
  "syn 2.0.117",
 ]
@@ -277,19 +375,49 @@ dependencies = [
 
 [[package]]
 name = "ark-groth16"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "88f1d0f3a534bb54188b8dcc104307db6c56cdae574ddc3212aec0625740fc7e"
+dependencies = [
+ "ark-crypto-primitives 0.5.1",
+ "ark-ec 0.5.0",
+ "ark-ff 0.5.0",
+ "ark-poly 0.5.0",
+ "ark-relations 0.5.1",
+ "ark-serialize 0.5.0",
+ "ark-std 0.5.0",
+]
+
+[[package]]
+name = "ark-groth16"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a293328aa422e65527e285614ce5d1dceb0bd7b8b18d18b1b63191ee1f74cb41"
 dependencies = [
- "ark-crypto-primitives",
- "ark-ec",
- "ark-ff",
- "ark-poly",
- "ark-relations",
- "ark-serialize",
- "ark-snark",
- "ark-std",
+ "ark-crypto-primitives 0.6.0",
+ "ark-ec 0.6.0",
+ "ark-ff 0.6.0",
+ "ark-poly 0.6.0",
+ "ark-relations 0.6.0",
+ "ark-serialize 0.6.0",
+ "ark-snark 0.6.0",
+ "ark-std 0.6.0",
  "rayon",
+]
+
+[[package]]
+name = "ark-poly"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "579305839da207f02b89cd1679e50e67b4331e2f9294a57693e5051b7703fe27"
+dependencies = [
+ "ahash",
+ "ark-ff 0.5.0",
+ "ark-serialize 0.5.0",
+ "ark-std 0.5.0",
+ "educe",
+ "fnv",
+ "hashbrown 0.15.5",
 ]
 
 [[package]]
@@ -299,9 +427,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "75f55af10b672002b8d953e230282c51206842e20e5791a94432219b4201de5c"
 dependencies = [
  "ahash",
- "ark-ff",
- "ark-serialize",
- "ark-std",
+ "ark-ff 0.6.0",
+ "ark-serialize 0.6.0",
+ "ark-std 0.6.0",
  "educe",
  "fnv",
  "hashbrown 0.17.1",
@@ -310,14 +438,31 @@ dependencies = [
 
 [[package]]
 name = "ark-r1cs-std"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "941551ef1df4c7a401de7068758db6503598e6f01850bdb2cfdb614a1f9dbea1"
+dependencies = [
+ "ark-ec 0.5.0",
+ "ark-ff 0.5.0",
+ "ark-relations 0.5.1",
+ "ark-std 0.5.0",
+ "educe",
+ "num-bigint",
+ "num-integer",
+ "num-traits",
+ "tracing",
+]
+
+[[package]]
+name = "ark-r1cs-std"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "291f1c6628bfcac79b0dc2adbe401aa9100e2e96daa971645e0b18fc94de9a98"
 dependencies = [
- "ark-ec",
- "ark-ff",
- "ark-relations",
- "ark-std",
+ "ark-ec 0.6.0",
+ "ark-ff 0.6.0",
+ "ark-relations 0.6.0",
+ "ark-std 0.6.0",
  "educe",
  "itertools 0.14.0",
  "num-bigint",
@@ -328,19 +473,44 @@ dependencies = [
 
 [[package]]
 name = "ark-relations"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ec46ddc93e7af44bcab5230937635b06fb5744464dd6a7e7b083e80ebd274384"
+dependencies = [
+ "ark-ff 0.5.0",
+ "ark-std 0.5.0",
+ "tracing",
+ "tracing-subscriber 0.2.25",
+]
+
+[[package]]
+name = "ark-relations"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fe4c11c797a64b8a23e22bf4e77bf582ac27bb21395e3183a9a506ba2561e9f9"
 dependencies = [
- "ark-ff",
- "ark-poly",
- "ark-serialize",
- "ark-std",
+ "ark-ff 0.6.0",
+ "ark-poly 0.6.0",
+ "ark-serialize 0.6.0",
+ "ark-std 0.6.0",
  "foldhash 0.1.5",
  "indexmap 2.14.0",
  "rayon",
  "tracing",
- "tracing-subscriber",
+ "tracing-subscriber 0.3.23",
+]
+
+[[package]]
+name = "ark-serialize"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3f4d068aaf107ebcd7dfb52bc748f8030e0fc930ac8e360146ca54c1203088f7"
+dependencies = [
+ "ark-serialize-derive 0.5.0",
+ "ark-std 0.5.0",
+ "arrayvec",
+ "digest",
+ "num-bigint",
 ]
 
 [[package]]
@@ -349,12 +519,23 @@ version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a74dd304fd536fb95d0a328e72be759209cc496a9da094c5bc56e5fea4f9e86b"
 dependencies = [
- "ark-serialize-derive",
- "ark-std",
+ "ark-serialize-derive 0.6.0",
+ "ark-std 0.6.0",
  "digest",
  "num-bigint",
  "rayon",
  "serde_with",
+]
+
+[[package]]
+name = "ark-serialize-derive"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "213888f660fddcca0d257e88e54ac05bca01885f258ccdf695bafd77031bb69d"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -370,14 +551,36 @@ dependencies = [
 
 [[package]]
 name = "ark-snark"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d368e2848c2d4c129ce7679a7d0d2d612b6a274d3ea6a13bad4445d61b381b88"
+dependencies = [
+ "ark-ff 0.5.0",
+ "ark-relations 0.5.1",
+ "ark-serialize 0.5.0",
+ "ark-std 0.5.0",
+]
+
+[[package]]
+name = "ark-snark"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5bdb461d2be9b2bd6f303c79fffc89f5858790a7b4d33257bca3178e2c071fb9"
 dependencies = [
- "ark-ff",
- "ark-relations",
- "ark-serialize",
- "ark-std",
+ "ark-ff 0.6.0",
+ "ark-relations 0.6.0",
+ "ark-serialize 0.6.0",
+ "ark-std 0.6.0",
+]
+
+[[package]]
+name = "ark-std"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "246a225cc6131e9ee4f24619af0f19d67761fff15d7ccc22e42b80846e69449a"
+dependencies = [
+ "num-traits",
+ "rand 0.8.6",
 ]
 
 [[package]]
@@ -572,7 +775,7 @@ version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "16e2cdb6d5ed835199484bb92bb8b3edd526effe995c61732580439c1a67e2e9"
 dependencies = [
- "base64",
+ "base64 0.22.1",
  "http",
  "log",
  "url",
@@ -652,6 +855,12 @@ name = "base64"
 version = "0.22.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
+
+[[package]]
+name = "base64"
+version = "0.23.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 
 [[package]]
 name = "base64ct"
@@ -837,7 +1046,7 @@ version = "3.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "519bd3116aeeb42d5372c29d982d16d0170d3d4a5ed85fc7dd91642ffff3c67c"
 dependencies = [
- "darling 0.23.0",
+ "darling 0.20.11",
  "ident_case",
  "prettyplease",
  "proc-macro2",
@@ -1534,12 +1743,12 @@ dependencies = [
 
 [[package]]
 name = "darling"
-version = "0.23.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25ae13da2f202d56bd7f91c25fba009e7717a1e4a1cc98a76d844b65ae912e9d"
+checksum = "ed17f5901b6630b993ca003def43f2f8ef4014fc13b047b57aad617ff32bc2ec"
 dependencies = [
- "darling_core 0.23.0",
- "darling_macro 0.23.0",
+ "darling_core 0.24.1",
+ "darling_macro 0.24.1",
 ]
 
 [[package]]
@@ -1558,15 +1767,15 @@ dependencies = [
 
 [[package]]
 name = "darling_core"
-version = "0.23.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9865a50f7c335f53564bb694ef660825eb8610e0a53d3e11bf1b0d3df31e03b0"
+checksum = "6837e2cf7485aaae18f86181d2f0e9a7ed297a025e220aeabf63fdebd3a2ddff"
 dependencies = [
  "ident_case",
  "proc-macro2",
  "quote",
  "strsim 0.11.1",
- "syn 2.0.117",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -1582,13 +1791,13 @@ dependencies = [
 
 [[package]]
 name = "darling_macro"
-version = "0.23.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ac3984ec7bd6cfa798e62b4a642426a5be0e68f9401cfc2a01e3fa9ea2fcdb8d"
+checksum = "2ac7135c3ef02b2f7833bbeb1be5ba7f966dcde8a87c6b87f65a778d71a02785"
 dependencies = [
- "darling_core 0.23.0",
+ "darling_core 0.24.1",
  "quote",
- "syn 2.0.117",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -2441,6 +2650,7 @@ version = "0.15.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
 dependencies = [
+ "allocator-api2",
  "foldhash 0.1.5",
 ]
 
@@ -2671,7 +2881,7 @@ version = "0.1.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "96547c2556ec9d12fb1578c4eaf448b04993e7fb79cbaad930a656880a6bdfa0"
 dependencies = [
- "base64",
+ "base64 0.22.1",
  "bytes",
  "futures-channel",
  "futures-util",
@@ -2702,7 +2912,7 @@ dependencies = [
  "js-sys",
  "log",
  "wasm-bindgen",
- "windows-core 0.62.2",
+ "windows-core",
 ]
 
 [[package]]
@@ -2882,6 +3092,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "include_bytes_aligned"
+version = "0.1.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4ee796ad498c8d9a1d68e477df8f754ed784ef875de1414ebdaf169f70a6a784"
+
+[[package]]
 name = "indexed_db_futures"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3005,6 +3221,58 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
+name = "jiff"
+version = "0.2.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "175dc66334db3b9ab9985bf8b61cfed50dc16d20964bb47f9e479adcae984a7f"
+dependencies = [
+ "jiff-core",
+ "jiff-static",
+ "jiff-tzdb-platform",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+ "windows-link",
+]
+
+[[package]]
+name = "jiff-core"
+version = "0.1.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e599b80292e597019b8b3e392de3f4bea2959ddfb8c7dff60e035e9e311a2c1b"
+dependencies = [
+ "log",
+]
+
+[[package]]
+name = "jiff-static"
+version = "0.2.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c7b1af7547d47354bc438d797e3854601bde8f8d185780c5ba4ab27afa54f1ba"
+dependencies = [
+ "jiff-core",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
+name = "jiff-tzdb"
+version = "0.1.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0980fca2cc272465bd60e82397607ba9f33add9e48defd77923301bbd03808f2"
+
+[[package]]
+name = "jiff-tzdb-platform"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "875a5a69ac2bab1a891711cf5eccbec1ce0341ea805560dcd90b7a2e925132e8"
+dependencies = [
+ "jiff-tzdb",
+]
+
+[[package]]
 name = "jobserver"
 version = "0.1.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3026,8 +3294,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-addresses"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "borsh",
  "js-sys",
@@ -3041,8 +3309,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-addressmanager"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "borsh",
  "igd-next",
@@ -3063,16 +3331,16 @@ dependencies = [
 
 [[package]]
 name = "kaspa-alloc"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "mimalloc",
 ]
 
 [[package]]
 name = "kaspa-bip32"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "borsh",
  "bs58",
@@ -3098,8 +3366,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-build-info"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "duct",
  "faster-hex",
@@ -3107,8 +3375,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-connectionmanager"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "duration-string",
  "futures-util",
@@ -3125,8 +3393,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-consensus"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "arc-swap",
  "async-channel 2.5.0",
@@ -3169,8 +3437,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-consensus-client"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "ahash",
  "borsh",
@@ -3199,8 +3467,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-consensus-core"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "arc-swap",
  "async-trait",
@@ -3238,8 +3506,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-consensus-notify"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-channel 2.5.0",
  "cfg-if 1.0.4",
@@ -3258,8 +3526,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-consensus-wasm"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "cfg-if 1.0.4",
  "faster-hex",
@@ -3283,8 +3551,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-consensusmanager"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "duration-string",
  "futures",
@@ -3303,8 +3571,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-core"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "anyhow",
  "cfg-if 1.0.4",
@@ -3323,8 +3591,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-database"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "bincode",
  "enum-primitive-derive",
@@ -3346,8 +3614,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-grpc-client"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-channel 2.5.0",
  "async-stream",
@@ -3379,8 +3647,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-grpc-core"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-channel 2.5.0",
  "async-stream",
@@ -3411,8 +3679,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-grpc-server"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-channel 2.5.0",
  "async-stream",
@@ -3447,8 +3715,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-hashes"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "blake2b_simd",
  "blake3",
@@ -3468,8 +3736,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-index-core"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-channel 2.5.0",
  "async-trait",
@@ -3488,8 +3756,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-index-processor"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-channel 2.5.0",
  "async-trait",
@@ -3514,8 +3782,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-math"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "borsh",
  "faster-hex",
@@ -3534,16 +3802,16 @@ dependencies = [
 
 [[package]]
 name = "kaspa-merkle"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "kaspa-hashes",
 ]
 
 [[package]]
 name = "kaspa-metrics-core"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-trait",
  "borsh",
@@ -3559,8 +3827,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-mining"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "futures-util",
  "itertools 0.13.0",
@@ -3585,8 +3853,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-mining-errors"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "kaspa-consensus-core",
  "thiserror 2.0.18",
@@ -3594,8 +3862,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-muhash"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "kaspa-hashes",
  "kaspa-math",
@@ -3605,8 +3873,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-notify"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-channel 2.5.0",
  "async-trait",
@@ -3637,8 +3905,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-p2p-flows"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3663,6 +3931,7 @@ dependencies = [
  "kaspa-utils-tower",
  "log",
  "parking_lot",
+ "prost",
  "rand 0.8.6",
  "regex",
  "semver",
@@ -3674,8 +3943,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-p2p-lib"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "borsh",
  "ctrlc",
@@ -3706,8 +3975,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-p2p-mining"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "kaspa-consensus-core",
  "kaspa-consensusmanager",
@@ -3724,8 +3993,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-perf-monitor"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "kaspa-core",
  "log",
@@ -3737,8 +4006,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-pow"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "js-sys",
  "kaspa-consensus-client",
@@ -3753,8 +4022,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-rpc-core"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-channel 2.5.0",
  "async-trait",
@@ -3795,8 +4064,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-rpc-macros"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "convert_case 0.6.0",
  "proc-macro-error",
@@ -3808,8 +4077,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-rpc-service"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-trait",
  "kaspa-addresses",
@@ -3840,8 +4109,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-seq-commit"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "kaspa-hashes",
  "kaspa-merkle",
@@ -3851,8 +4120,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-smt"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "blake3",
  "kaspa-hashes",
@@ -3862,8 +4131,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-smt-store"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "kaspa-consensus-core",
  "kaspa-core",
@@ -3882,8 +4151,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-system-info"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "kaspa-utils",
  "mac_address",
@@ -3894,19 +4163,18 @@ dependencies = [
 
 [[package]]
 name = "kaspa-txscript"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
- "ark-bn254",
- "ark-ec",
- "ark-groth16",
- "ark-relations",
- "ark-serialize",
- "ark-snark",
+ "ark-bn254 0.6.0",
+ "ark-ec 0.6.0",
+ "ark-groth16 0.6.0",
+ "ark-relations 0.6.0",
+ "ark-serialize 0.6.0",
+ "ark-snark 0.6.0",
  "blake2b_simd",
  "blake3",
  "borsh",
- "cc",
  "cfg-if 1.0.4",
  "faster-hex",
  "hexplay",
@@ -3926,6 +4194,7 @@ dependencies = [
  "risc0-circuit-recursion",
  "risc0-core",
  "risc0-zkp",
+ "risc0-zkvm-platform",
  "secp256k1",
  "serde",
  "serde-wasm-bindgen",
@@ -3939,8 +4208,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-txscript-errors"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "borsh",
  "kaspa-hashes",
@@ -3949,9 +4218,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "kaspa-txscript-zk-sdk"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
+dependencies = [
+ "ark-bn254 0.6.0",
+ "ark-ec 0.6.0",
+ "ark-groth16 0.6.0",
+ "ark-serialize 0.6.0",
+ "borsh",
+ "js-sys",
+ "kaspa-txscript",
+ "kaspa-wasm-core",
+ "risc0-binfmt",
+ "risc0-groth16",
+ "risc0-zkvm",
+ "sha2",
+ "thiserror 2.0.18",
+ "wasm-bindgen",
+ "workflow-wasm",
+]
+
+[[package]]
 name = "kaspa-utils"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "arc-swap",
  "async-channel 2.5.0",
@@ -3976,8 +4267,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-utils-tower"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "bytes",
  "cfg-if 1.0.4",
@@ -3993,8 +4284,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-utxoindex"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "futures",
  "kaspa-consensus-core",
@@ -4013,8 +4304,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wallet-core"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "aes",
  "ahash",
@@ -4022,7 +4313,7 @@ dependencies = [
  "async-channel 2.5.0",
  "async-lock",
  "async-trait",
- "base64",
+ "base64 0.22.1",
  "borsh",
  "cfb-mode",
  "cfg-if 1.0.4",
@@ -4091,8 +4382,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wallet-keys"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-trait",
  "borsh",
@@ -4124,8 +4415,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wallet-macros"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "convert_case 0.5.0",
  "proc-macro-error",
@@ -4138,8 +4429,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wallet-pskt"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "bincode",
  "derive_builder",
@@ -4167,8 +4458,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wasm"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "cfg-if 1.0.4",
  "js-sys",
@@ -4181,6 +4472,7 @@ dependencies = [
  "kaspa-pow",
  "kaspa-rpc-core",
  "kaspa-txscript",
+ "kaspa-txscript-zk-sdk",
  "kaspa-utils",
  "kaspa-wallet-core",
  "kaspa-wallet-keys",
@@ -4196,8 +4488,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wasm-core"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "faster-hex",
  "hexplay",
@@ -4208,8 +4500,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wrpc-client"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-lock",
  "async-trait",
@@ -4245,8 +4537,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wrpc-server"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-trait",
  "borsh",
@@ -4274,8 +4566,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wrpc-wasm"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "ahash",
  "async-lock",
@@ -4305,8 +4597,8 @@ dependencies = [
 
 [[package]]
 name = "kaspad"
-version = "2.0.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.0.0#90dbf074275d60c1fe74a3491883196f110970c0"
+version = "2.1.0"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?tag=v2.1.0#01b532e8b553523216471682649693af92f0fd16"
 dependencies = [
  "async-channel 2.5.0",
  "cfg-if 1.0.4",
@@ -4483,7 +4775,7 @@ dependencies = [
  "thiserror 2.0.18",
  "tokio",
  "tracing",
- "tracing-subscriber",
+ "tracing-subscriber 0.3.23",
  "workflow-core",
  "workflow-log",
 ]
@@ -4519,7 +4811,7 @@ dependencies = [
  "tower",
  "tower-http 0.5.2",
  "tracing",
- "tracing-subscriber",
+ "tracing-subscriber 0.3.23",
  "workflow-core",
  "workflow-log",
 ]
@@ -4764,7 +5056,7 @@ dependencies = [
  "tokio",
  "tokio-util",
  "tracing",
- "tracing-subscriber",
+ "tracing-subscriber 0.3.23",
  "workflow-core",
  "workflow-log",
 ]
@@ -4843,7 +5135,7 @@ dependencies = [
  "toml",
  "tracing",
  "tracing-appender",
- "tracing-subscriber",
+ "tracing-subscriber 0.3.23",
  "vergen",
  "workflow-core",
  "workflow-http",
@@ -5424,6 +5716,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "no_std_strings"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a5b0c77c1b780822bc749a33e39aeb2c07584ab93332303babeabb645298a76e"
+
+[[package]]
 name = "node-sys"
 version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5931,7 +6229,7 @@ version = "1.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "092791278e026273c1b65bbdcfbba3a300f2994c896bd01ab01da613c29c46f1"
 dependencies = [
- "base64",
+ "base64 0.22.1",
  "indexmap 2.14.0",
  "quick-xml",
  "serde",
@@ -5968,6 +6266,15 @@ name = "portable-atomic"
 version = "1.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c33a9471896f1c69cecef8d20cbe2f7accd12527ce60845ff44c153bb2a21b49"
+
+[[package]]
+name = "portable-atomic-util"
+version = "0.2.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "10ab3eb7f3becc3a1cbc4f2c6f20267996cfc1a6467a873763411b136a122715"
+dependencies = [
+ "portable-atomic",
+]
 
 [[package]]
 name = "postcard"
@@ -6483,7 +6790,7 @@ version = "0.12.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147"
 dependencies = [
- "base64",
+ "base64 0.22.1",
  "bytes",
  "encoding_rs",
  "futures-core",
@@ -6560,11 +6867,28 @@ dependencies = [
  "elf",
  "lazy_static",
  "postcard",
+ "rand 0.9.4",
  "risc0-zkp",
  "risc0-zkvm-platform",
  "ruint",
  "semver",
  "serde",
+ "tracing",
+]
+
+[[package]]
+name = "risc0-circuit-keccak"
+version = "4.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5f543c60287fece797a5da4209384ab1bfebd9644fcfe591e11b1aa85f1a02f8"
+dependencies = [
+ "anyhow",
+ "bytemuck",
+ "paste",
+ "risc0-binfmt",
+ "risc0-circuit-recursion",
+ "risc0-core",
+ "risc0-zkp",
  "tracing",
 ]
 
@@ -6584,6 +6908,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "risc0-circuit-rv32im"
+version = "4.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "61676419814a818fdb5e10066b13c5488b3f54aa9668794bd06c99bc91bff1f2"
+dependencies = [
+ "anyhow",
+ "bit-vec",
+ "bytemuck",
+ "derive_more 2.1.1",
+ "paste",
+ "risc0-binfmt",
+ "risc0-core",
+ "risc0-zkp",
+ "serde",
+ "tracing",
+]
+
+[[package]]
 name = "risc0-core"
 version = "3.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6591,6 +6933,38 @@ checksum = "b5b956a976b8ce4713694dcc6c370b522a42ccef4ba45da5b6e57dbf26cdb7b1"
 dependencies = [
  "bytemuck",
  "rand_core 0.9.5",
+]
+
+[[package]]
+name = "risc0-groth16"
+version = "3.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc57e76bb87193d154ac5ee6ee352fbd7edabddab36f02a81f40a048e5ca14f9"
+dependencies = [
+ "anyhow",
+ "ark-bn254 0.5.0",
+ "ark-ec 0.5.0",
+ "ark-ff 0.5.0",
+ "ark-groth16 0.5.0",
+ "ark-serialize 0.5.0",
+ "bytemuck",
+ "hex",
+ "num-bigint",
+ "num-traits",
+ "risc0-binfmt",
+ "risc0-zkp",
+ "serde",
+]
+
+[[package]]
+name = "risc0-zkos-v1compat"
+version = "2.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8bd70cb45b5d37d025f25663b87c6b9dc9df7f413ee2068531a57f50b0eb95db"
+dependencies = [
+ "include_bytes_aligned",
+ "no_std_strings",
+ "risc0-zkvm-platform",
 ]
 
 [[package]]
@@ -6619,12 +6993,44 @@ dependencies = [
 ]
 
 [[package]]
+name = "risc0-zkvm"
+version = "3.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c39d9943fe71decea1e8b6a99480cefa33799ab08b5abfccd7e2a18fb07121c1"
+dependencies = [
+ "anyhow",
+ "borsh",
+ "bytemuck",
+ "derive_more 2.1.1",
+ "hex",
+ "risc0-binfmt",
+ "risc0-circuit-keccak",
+ "risc0-circuit-recursion",
+ "risc0-circuit-rv32im",
+ "risc0-core",
+ "risc0-groth16",
+ "risc0-zkos-v1compat",
+ "risc0-zkp",
+ "risc0-zkvm-platform",
+ "rrs-lib",
+ "semver",
+ "serde",
+ "sha2",
+ "stability",
+ "tracing",
+]
+
+[[package]]
 name = "risc0-zkvm-platform"
 version = "2.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4db893788c416287e2e1a87e6b8f5302511a04a45329e699d6a32a16874fd24f"
 dependencies = [
+ "bytemuck",
  "cfg-if 1.0.4",
+ "getrandom 0.2.17",
+ "getrandom 0.3.4",
+ "libm",
  "num_enum",
  "paste",
  "stability",
@@ -6667,6 +7073,16 @@ dependencies = [
  "libc",
  "rtoolbox",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "rrs-lib"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b4382d3af3a4ebdae7f64ba6edd9114fff92c89808004c4943b393377a25d001"
+dependencies = [
+ "downcast-rs",
+ "paste",
 ]
 
 [[package]]
@@ -7004,9 +7420,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.150"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
@@ -7060,16 +7476,17 @@ dependencies = [
 
 [[package]]
 name = "serde_with"
-version = "3.21.0"
+version = "3.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "76a5c54c7310e7b8b9577c286d7e399ddd876c3e12b3ed917a8aabc4b96e9e8c"
+checksum = "935177bb8c0cd8ca1a4e6d1a2ac8988bea69cab4f9d3a31311e012ad27868ea4"
 dependencies = [
- "base64",
+ "base64 0.23.1",
  "bs58",
  "chrono",
  "hex",
  "indexmap 1.9.3",
  "indexmap 2.14.0",
+ "jiff",
  "schemars 0.9.0",
  "schemars 1.2.1",
  "serde_core",
@@ -7080,14 +7497,14 @@ dependencies = [
 
 [[package]]
 name = "serde_with_macros"
-version = "3.21.0"
+version = "3.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "84d57bc0c8b9a17920c178daa6bb924850d54a9c97ab45194bb8c17ad66bb660"
+checksum = "1d607aa01a3cb0ad757d6fd216136910db3c97b102fe686585689615a02dbcdc"
 dependencies = [
- "darling 0.23.0",
+ "darling 0.24.1",
  "proc-macro2",
  "quote",
- "syn 2.0.117",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -7474,6 +7891,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "syn"
+version = "3.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "unicode-ident",
+]
+
+[[package]]
 name = "sync_wrapper"
 version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7569,7 +7997,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.2",
  "once_cell",
  "rustix 1.1.4",
  "windows-sys 0.52.0",
@@ -7640,7 +8068,7 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-appender",
- "tracing-subscriber",
+ "tracing-subscriber 0.3.23",
  "vergen",
  "workflow-core",
  "workflow-http",
@@ -7954,7 +8382,7 @@ checksum = "ac2a5518c70fa84342385732db33fb3f44bc4cc748936eb5833d2df34d6445ef"
 dependencies = [
  "async-trait",
  "axum",
- "base64",
+ "base64 0.22.1",
  "bytes",
  "flate2",
  "h2",
@@ -8106,7 +8534,7 @@ dependencies = [
  "symlink",
  "thiserror 2.0.18",
  "time",
- "tracing-subscriber",
+ "tracing-subscriber 0.3.23",
 ]
 
 [[package]]
@@ -8138,6 +8566,15 @@ checksum = "ee855f1f400bd0e5c02d150ae5de3840039a3f54b025156404e34c23c03f47c3"
 dependencies = [
  "log",
  "once_cell",
+ "tracing-core",
+]
+
+[[package]]
+name = "tracing-subscriber"
+version = "0.2.25"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0e0d2eaa99c3c2e41547cfa109e910a68ea03823cccad4a0525dcbc9b01e8c71"
+dependencies = [
  "tracing-core",
 ]
 
@@ -8739,7 +9176,7 @@ version = "0.57.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "12342cb4d8e3b046f3d80effd474a7a02447231330ef77d71daa6fbc40681143"
 dependencies = [
- "windows-core 0.57.0",
+ "windows-core",
  "windows-targets 0.52.6",
 ]
 
@@ -8749,23 +9186,10 @@ version = "0.57.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d2ed2439a290666cd67ecce2b0ffaad89c2a56b976b736e6ece670297897832d"
 dependencies = [
- "windows-implement 0.57.0",
- "windows-interface 0.57.0",
+ "windows-implement",
+ "windows-interface",
  "windows-result 0.1.2",
  "windows-targets 0.52.6",
-]
-
-[[package]]
-name = "windows-core"
-version = "0.62.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb"
-dependencies = [
- "windows-implement 0.60.2",
- "windows-interface 0.59.3",
- "windows-link",
- "windows-result 0.4.1",
- "windows-strings",
 ]
 
 [[package]]
@@ -8780,32 +9204,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "windows-implement"
-version = "0.60.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
-
-[[package]]
 name = "windows-interface"
 version = "0.57.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29bee4b38ea3cde66011baa44dba677c432a78593e202392d1e9070cf2a7fca7"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
-
-[[package]]
-name = "windows-interface"
-version = "0.59.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -9447,7 +9849,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d161c4b844eee479f81306f2526266f9608a663e0a679d9fc0572ee15c144e06"
 dependencies = [
  "async-std",
- "base64",
+ "base64 0.22.1",
  "cfg-if 1.0.4",
  "chrome-sys",
  "faster-hex",
