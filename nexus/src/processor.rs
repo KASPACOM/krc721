@@ -385,9 +385,16 @@ impl Processor {
                 }
                 RTNotification::SwitchToQueue => {
                     real_time_mod_enabled = false;
-                    _ = self.historical_switch_sender.send(()).inspect_err(|err| {
-                        error!("failed to send `QueueSwitched` to historical channel: {err}")
-                    });
+                    // This is a wakeup, not a counted event. During replay,
+                    // repeated disconnects can leave a wakeup pending. Blocking
+                    // here would prevent ApplyQueue from being handled while
+                    // historical ingest waits for that same acknowledgement.
+                    match self.historical_switch_sender.try_send(()) {
+                        Ok(()) | Err(crossbeam_channel::TrySendError::Full(())) => {}
+                        Err(crossbeam_channel::TrySendError::Disconnected(())) => {
+                            return Err(Error::SendError);
+                        }
+                    }
                 }
                 RTNotification::VirtualChainChangesNotification(vcc) if real_time_mod_enabled => {
                     debug!("realtime virtual chain changes notification received");
@@ -1898,6 +1905,64 @@ mod tests {
 
     fn dummy_tx_id(byte: u8) -> TransactionId {
         TransactionId::from_bytes([byte; 32])
+    }
+
+    #[test]
+    fn repeated_disconnects_do_not_block_historical_queue_application() {
+        let db_folder = temp_db_folder("repeated_disconnects");
+        let db = Arc::new(Db::try_open(&db_folder, &Network::Testnet10).unwrap());
+        let processor = Arc::new(Processor::new(
+            db,
+            Arc::new(Counters::default()),
+            None,
+            None,
+        ));
+
+        // A node reconnect can fail negotiation and disconnect again while
+        // historical replay is active. Both requests precede ApplyQueue.
+        processor.switch_to_queue_mod().unwrap();
+        processor.switch_to_queue_mod().unwrap();
+        let rt = {
+            let processor = processor.clone();
+            thread::spawn(move || processor.rtvccn_task().unwrap())
+        };
+        let ht = {
+            let processor = processor.clone();
+            thread::spawn(move || processor.htvccn_task().unwrap())
+        };
+        let (done_sender, done_receiver) = crossbeam_channel::bounded(1);
+        let replay = {
+            let processor = processor.clone();
+            thread::spawn(move || {
+                let result = processor
+                    .send_historical_virtual_chain_changed_notification_and_apply_queue(
+                        VirtualChainChanges {
+                            removed_chain_block_hashes: Arc::new(vec![]),
+                            forced_rollback_blue_score: None,
+                            mergesets: vec![],
+                        },
+                    );
+                done_sender.send(result.is_ok()).unwrap();
+            })
+        };
+        let completed = done_receiver.recv_timeout(std::time::Duration::from_secs(2));
+
+        // Release the old implementation's blocked sender before asserting,
+        // so the regression fails without leaking hung ingest threads.
+        if completed.is_err() {
+            processor.historical_switch_receiver.recv().unwrap();
+            done_receiver
+                .recv_timeout(std::time::Duration::from_secs(2))
+                .expect("replay must finish after releasing the blocked switch");
+        }
+        replay.join().unwrap();
+        processor.shutdown_sender.send(()).unwrap();
+        processor.shutdown_sender.send(()).unwrap();
+        rt.join().unwrap();
+        ht.join().unwrap();
+        drop(processor);
+        std::fs::remove_dir_all(db_folder).unwrap();
+        assert_eq!(completed, Ok(true), "repeated disconnects blocked replay");
     }
 
     #[test]
