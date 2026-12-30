@@ -28,14 +28,11 @@ impl Id {
     }
 
     pub fn new_from_slice(vec: &[u8]) -> Self {
-        Self(
-            <[u8; ID_SIZE]>::try_from(<&[u8]>::clone(&vec))
-                .expect("Error: invalid slice size for id"),
-        )
+        Self(<[u8; ID_SIZE]>::try_from(vec).expect("Error: invalid slice size for id"))
     }
 
     pub fn try_new_from_slice(vec: &[u8]) -> Result<Self> {
-        Ok(Self(<[u8; ID_SIZE]>::try_from(<&[u8]>::clone(&vec))?))
+        Ok(Self(<[u8; ID_SIZE]>::try_from(vec)?))
     }
 
     pub fn to_bytes(self) -> [u8; ID_SIZE] {

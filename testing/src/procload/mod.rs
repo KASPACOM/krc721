@@ -606,13 +606,8 @@ impl ProcLoad {
         let batches_passed = data.completed_batches - data.last_reorg as u64;
 
         // Also check if we have enough VCCs stored
-        if batches_passed >= self.config.reorg_config.reorg_batch_frequency as u64
+        batches_passed >= self.config.reorg_config.reorg_batch_frequency as u64
             && data.previous_vccs.len() >= self.config.reorg_config.reorg_depth as usize
-        {
-            return true;
-        }
-
-        false
     }
     async fn do_ops(&self) {
         // Create a vec that will contain all the new mergesets

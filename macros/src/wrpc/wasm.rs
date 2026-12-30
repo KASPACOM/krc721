@@ -58,7 +58,7 @@ impl ToTokens for RpcHandlers {
                 ..
             } = Handler::new(handler);
 
-            let links = format! {"@see {{@link {ts_request_type}}}, {{@link {ts_response_type}}}"};
+            let links = format!("@see {{@link {ts_request_type}}}, {{@link {ts_response_type}}}");
             let throws = "@throws `string` on an RPC error or a server-side error.";
             targets_no_args.push(quote! {
                 #(#docs)*
@@ -91,7 +91,7 @@ impl ToTokens for RpcHandlers {
                 ..
             } = Handler::new(handler);
 
-            let links = format! {"@see {{@link {ts_request_type}}}, {{@link {ts_response_type}}}"};
+            let links = format!("@see {{@link {ts_request_type}}}, {{@link {ts_response_type}}}");
             let throws = "@throws `string` on an RPC error, a server-side error or when supplying incorrect arguments.";
             targets_with_args.push(quote! {
                 #(#docs)*
