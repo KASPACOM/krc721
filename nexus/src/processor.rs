@@ -1950,7 +1950,11 @@ mod tests {
         // Release the old implementation's blocked sender before asserting,
         // so the regression fails without leaking hung ingest threads.
         if completed.is_err() {
-            processor.historical_switch_receiver.recv().unwrap();
+            // HT may have completed late and consumed the wakeup itself.
+            // Cleanup must not wait forever for that already-consumed token.
+            let _ = processor
+                .historical_switch_receiver
+                .recv_timeout(std::time::Duration::from_secs(2));
             done_receiver
                 .recv_timeout(std::time::Duration::from_secs(2))
                 .expect("replay must finish after releasing the blocked switch");
